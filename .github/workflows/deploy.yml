@@ -30,6 +30,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Lint gate: errors (e.g. rules-of-hooks) fail the deploy.
+      # Warnings are reported but do not fail the step.
+      - name: Lint
+        run: npm run lint
+
       - name: Build
         run: npm run build
         env:

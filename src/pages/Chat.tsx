@@ -214,16 +214,9 @@ export default function Chat() {
     [messages, query],
   )
 
-  if (authLoading || !user) {
-    return (
-      <div className="flex h-dvh items-center justify-center bg-page text-ink-3" role="status" aria-label="Loading">
-        <Loader2 className="h-6 w-6 animate-spin" />
-      </div>
-    )
-  }
-
   // Stable callbacks — MessageBubble is memoised, so these must keep
-  // their identity across renders or the memo is useless.
+  // their identity across renders or the memo is useless. They must stay
+  // above the early return below (rules of hooks).
   const handleReply = useCallback((m: Message) => {
     setReplyTarget({
       id: m.id,
@@ -238,6 +231,14 @@ export default function Chat() {
     (url: string, fileName: string) => setLightbox({ url, fileName }),
     [],
   )
+
+  if (authLoading || !user) {
+    return (
+      <div className="flex h-dvh items-center justify-center bg-page text-ink-3" role="status" aria-label="Loading">
+        <Loader2 className="h-6 w-6 animate-spin" />
+      </div>
+    )
+  }
 
   // Send a staged file: the typed text goes with it as its caption.
   // Nothing uploads before this runs — picking a file only stages it.
